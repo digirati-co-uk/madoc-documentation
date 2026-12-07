@@ -1,18 +1,18 @@
 # Madoc v2.5
 
-Madoc v2.5 makes it easier to hand work back, manage a project’s reviewers, and export the material you need. Site and project settings are searchable, and annotations that come with a IIIF image are easier to find and use.
+Madoc v2.5 adds a Standard export for taking project data into other tools, brings imported annotations into the image viewer, and makes it easier to find settings and manage contributions.
 
 ## Contributing to a project
 
 ### Release a page for someone else
 
-If you’ve claimed a canvas (an image or page) and haven’t submitted it, open **My work** and select **Release canvas**. Another volunteer can then claim that page. A saved draft is preserved. Administrators who manage assignments can also use **Assign** and then **Unassign** on the canvas page.
+In projects that assign individual pages, open **My work** and choose **Release canvas** beside an unsubmitted draft. Another volunteer can then claim that page, and Madoc keeps the saved draft. An administrator can also open **Assign** on the page and choose **Unassign**.
 
 ![The My work tab shows a draft with Continue contribution and Release canvas links.](/assets/releases/v2.5/release-canvas.webp)
 
 ### Choose when to send a document for review
 
-In projects where you claim a whole document, Madoc sends it for review automatically when you finish all its pages. If a project administrator enables early submission, you can choose **Submit manifest for review** before finishing. Only submitted pages go to review. Choose **Continue working** in the confirmation if you still have pages to finish.
+If you annotate pages but claim a whole document (a manifest), Madoc sends it for review automatically after the final page is submitted. Early submission is off by default. When a project administrator enables it, you can choose **Submit manifest for review** before finishing. Only submitted pages go to review. Choose **Continue working** in the confirmation if you still have pages to finish.
 
 ![The submission confirmation explains that only submitted pages go to review and offers Continue working or Submit manifest.](/assets/releases/v2.5/submit-manifest.webp)
 
@@ -22,9 +22,12 @@ Projects can use guided fields for dates, times, date and time together, numbers
 
 ![The capture model preview shows example formats for dates, times, numbers, and an archive shelfmark.](/assets/releases/v2.5/guided-inputs.webp)
 
-- If a project offers a training video, open it from the contribution page and close it to return to your work.
 - In project search, **Clear all filters** removes the filters and keeps your search text and project.
-- Moving to the next image now waits for its editor to load, so a slow connection is less likely to interrupt work on the new page.
+- Moving to the next image now waits for the right editor to load, so it won’t clear a new note or region while the page is loading.
+
+### Watch a project training video
+
+If your project offers a training video, you can watch it and return to the same contribution. Choose **Watch later** if you want to start working first. Project administrators can link a help page with a **Training video** block in **Settings**, under **Contributions & review**.
 
 ## Running and reviewing projects
 
@@ -38,13 +41,17 @@ A project can inherit a setting from the site or use its own value. Choose **Use
 
 ### Choose who reviews the work
 
-Add reviewers by name to a project’s **Reviewer pool** to limit automatic assignment to those people. In projects where volunteers claim whole documents, reviews from the same document go to the same reviewer by default. This helps reviewers read related pages together.
+Add reviewers by name to a project’s **Reviewer pool** to limit automatic assignment to those people. In projects where volunteers claim whole documents, Madoc tries to assign reviews from the same document to the same eligible reviewer. **Keep reviews for the same document together** is on by default.
 
 ![Project review settings show two selected reviewers and the option to keep reviews for the same document together.](/assets/releases/v2.5/reviewer-pool.webp)
 
 The **Crowdsourcing** tab lets administrators filter tasks by status, sort by status or update time, and browse results page by page. Canvas counts are shown where available. The review panel also shows a crop for nested regions on compatible images.
 
-Administrators with permission to correct an approved contribution can edit a value without making the contributor resubmit it. The contribution stays approved and keeps its original attribution. Search is refreshed after the correction.
+On a completed review that supports corrections, administrators can choose **Correct values** to edit an existing field. The contribution stays approved, the original contributor keeps credit, and the corrected value becomes searchable.
+
+### See activity on your site
+
+Open **Analytics** from the site dashboard to see daily page views, contributions started and completed, and finished reviews. Page views include signed-in and anonymous visits, and repeat visits count again.
 
 ## IIIF images, annotations and exports
 
@@ -62,18 +69,19 @@ Use **Export** in project administration to create a **Standard export**. Choose
 
 ![The Standard export form offers whole project, one collection, or selected manifests and optional contribution history.](/assets/releases/v2.5/standard-export.webp)
 
-The ZIP includes links back to the project and its IIIF images, plus a short summary that other tools can use to preview the contents. If part of an export fails, you can download the files that succeeded and see which ones need attention.
+The ZIP contains published form data and annotations, links back to Madoc and IIIF, and a summary that other tools can use to preview the contents. The contribution-history CSV leaves out contributor identities. If some items fail, choose **Download partial export** to get the files that succeeded and an error report, or **Retry failed items** to try those items again.
 
-For a spreadsheet of contributions for one document, choose **Contributions CSV per manifest** on the document’s **Export** tab. Choose the project, select **Update** to see a preview, and then download the CSV.
+Published projects also have a live IIIF collection link, which you can use to open the project in a compatible viewer.
+
+For a spreadsheet of contributions for one document, choose **Contributions CSV per manifest** on the document’s **Export** tab. Choose the project and select **Update** to preview up to 100 rows. Download the CSV for the full result.
 
 ## Other improvements and fixes
 
-- Administrators can see site and project visit counts, including anonymous visits.
 - Show or hide the visible title and breadcrumbs independently. Background images on heading blocks work without enabling full width.
-- Madoc preserves more IIIF metadata and annotation information when importing and exporting. Very large metadata fields are shortened with a warning so the import can finish. Later pages of import history now reload correctly.
-- Clearer prompts explain missing required fields and regions. Removing a nested entry clears its fields and region, duplicate dropdown options no longer freeze the editor, and the review panel avoids repeating nested field labels.
+- Madoc preserves more IIIF metadata and annotation information when importing and exporting. Very large metadata fields are shortened with a warning so the import can finish. Later pages of import history now reload correctly. Administrators can restore supported source data on previously imported manifests.
+- Clearer prompts explain missing required fields and regions. Removing a nested entry clears its fields and region, duplicate dropdown options no longer freeze the editor, and the review panel avoids repeating nested field labels. Older OCR correction forms also load their structure more reliably.
 - Project cards, statistics, contributor lists, and image navigation fit better on narrow screens. Contributor statistics sort by completed submissions. Sign-in and sign-out changes are picked up when returning to another tab.
-- A site with one display language opens in that language. The switcher is hidden when there’s no language choice. Saved capture-model translations are applied more consistently, and registration CAPTCHA wording is clearer.
+- A site with one display language opens in that language and hides the switcher. Saved translations of form labels, instructions and placeholders appear more reliably. The registration CAPTCHA prompt is clearer.
 - Editing someone else’s project update preserves the original byline. Transcription instructions can be updated after the project is set up. If a manifest ID is opened as a collection, Madoc now shows a clear missing-collection message.
 - System status groups service instances and makes individual logs easier to find. Slow requests can be searched and sorted across server instances. Global administrators can restore supported source information for existing imports and monitor progress and failures.
 
