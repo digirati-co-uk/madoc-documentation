@@ -1,0 +1,80 @@
+# Madoc v2.5
+
+Madoc v2.5 makes it easier to hand work back, manage a project’s reviewers, and export the material you need. Site and project settings are searchable, and annotations that come with a IIIF image are easier to find and use.
+
+## Contributing to a project
+
+### Release a page for someone else
+
+If you’ve claimed a canvas (an image or page) and haven’t submitted it, open **My work** and select **Release canvas**. Another volunteer can then claim that page. A saved draft is preserved. Administrators who manage assignments can also use **Assign** and then **Unassign** on the canvas page.
+
+![The My work tab shows a draft with Continue contribution and Release canvas links.](/assets/releases/v2.5/release-canvas.webp)
+
+### Choose when to send a document for review
+
+In projects where you claim a whole document, Madoc sends it for review automatically when you finish all its pages. If a project administrator enables early submission, you can choose **Submit manifest for review** before finishing. Only submitted pages go to review. Choose **Continue working** in the confirmation if you still have pages to finish.
+
+![The submission confirmation explains that only submitted pages go to review and offers Continue working or Submit manifest.](/assets/releases/v2.5/submit-manifest.webp)
+
+### Get help while entering data
+
+Projects can use guided fields for dates, times, date and time together, numbers, or a custom format such as a shelfmark. A field can show an example, insert separators as you type, and explain what to fix when an entry does not match the expected format.
+
+![The capture model preview shows example formats for dates, times, numbers, and an archive shelfmark.](/assets/releases/v2.5/guided-inputs.webp)
+
+- If a project offers a training video, open it from the contribution page and close it to return to your work.
+- In project search, **Clear all filters** removes the filters and keeps your search text and project.
+- Moving to the next image now waits for its editor to load, so a slow connection is less likely to interrupt work on the new page.
+
+## Running and reviewing projects
+
+### Find settings and see where they come from
+
+Open **Settings** from the site or project administration area. Search by what you want to change, or browse panels such as **Contributions & review**. Unsaved edits stay in their panel while you move between panels.
+
+A project can inherit a setting from the site or use its own value. Choose **Use site default** to restore inheritance for an individual setting. Settings locked by a project template are marked and can be read.
+
+![A search in Settings finds the Contributors per resource control and shows which panel contains it.](/assets/releases/v2.5/settings-search.webp)
+
+### Choose who reviews the work
+
+Add reviewers by name to a project’s **Reviewer pool** to limit automatic assignment to those people. In projects where volunteers claim whole documents, reviews from the same document go to the same reviewer by default. This helps reviewers read related pages together.
+
+![Project review settings show two selected reviewers and the option to keep reviews for the same document together.](/assets/releases/v2.5/reviewer-pool.webp)
+
+The **Crowdsourcing** tab lets administrators filter tasks by status, sort by status or update time, and browse results page by page. Canvas counts are shown where available. The review panel also shows a crop for nested regions on compatible images.
+
+Administrators with permission to correct an approved contribution can edit a value without making the contributor resubmit it. The contribution stays approved and keeps its original attribution. Search is refreshed after the correction.
+
+## IIIF images, annotations and exports
+
+### View annotations alongside an image
+
+Open **Annotations** in the viewer to read annotations imported with a IIIF image. Select an annotation to highlight its area on the page and use the zoom controls to see it more closely. The panel is available in projects and when opening an image on its own.
+
+Imported annotation text can also appear in the transcription panel, be found in search, or fill a contribution field when the project supports that. Text files linked to a IIIF image can be shown as transcriptions too.
+
+![The Annotations panel shows the selected note next to its highlighted region on a Wellcome Collection page.](/assets/releases/v2.5/imported-annotations.webp)
+
+### Download a project or a single document
+
+Use **Export** in project administration to create a **Standard export**. Choose the whole project, one collection, or selected documents. Add **Include contribution history** if you need a CSV of approved contributions. You can also start a Standard export for a document from its own **Export** tab.
+
+![The Standard export form offers whole project, one collection, or selected manifests and optional contribution history.](/assets/releases/v2.5/standard-export.webp)
+
+The ZIP includes links back to the project and its IIIF images, plus a short summary that other tools can use to preview the contents. If part of an export fails, you can download the files that succeeded and see which ones need attention.
+
+For a spreadsheet of contributions for one document, choose **Contributions CSV per manifest** on the document’s **Export** tab. Choose the project, select **Update** to see a preview, and then download the CSV.
+
+## Other improvements and fixes
+
+- Administrators can see site and project visit counts, including anonymous visits.
+- Show or hide the visible title and breadcrumbs independently. Background images on heading blocks work without enabling full width.
+- Madoc preserves more IIIF metadata and annotation information when importing and exporting. Very large metadata fields are shortened with a warning so the import can finish. Later pages of import history now reload correctly.
+- Clearer prompts explain missing required fields and regions. Removing a nested entry clears its fields and region, duplicate dropdown options no longer freeze the editor, and the review panel avoids repeating nested field labels.
+- Project cards, statistics, contributor lists, and image navigation fit better on narrow screens. Contributor statistics sort by completed submissions. Sign-in and sign-out changes are picked up when returning to another tab.
+- A site with one display language opens in that language. The switcher is hidden when there’s no language choice. Saved capture-model translations are applied more consistently, and registration CAPTCHA wording is clearer.
+- Editing someone else’s project update preserves the original byline. Transcription instructions can be updated after the project is set up. If a manifest ID is opened as a collection, Madoc now shows a clear missing-collection message.
+- System status groups service instances and makes individual logs easier to find. Slow requests can be searched and sorted across server instances. Global administrators can restore supported source information for existing imports and monitor progress and failures.
+
+[Full list of changes on GitHub](https://github.com/digirati-co-uk/madoc-platform/compare/v2.4.7...0afe3cffbf8ddb7d5998f19fc52db1f57630b667)
